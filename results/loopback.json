@@ -1,0 +1,19 @@
+{
+  "timestamp_utc": "2026-11-24T17:50:06.086013+00:00",
+  "scenario": "synthetic A/V via UDP loopback (127.0.0.1)",
+  "duration_requested_seconds": 6,
+  "wall_clock_seconds": 6.24,
+  "ffmpeg_version": "ffmpeg version 7.1.5-0+deb13u1 Copyright (c) 2000-2026 the FFmpeg developers",
+  "sender_exit_code": 0,
+  "receiver_exit_code": 0,
+  "checks": {
+    "video_h264_detected": true,
+    "audio_aac_detected": true,
+    "video_decoded": true,
+    "audio_decoded": true
+  },
+  "pass": true,
+  "limitations": "Loopback decode check only; no end-to-end latency, LAN loss, CPU, or camera/mic measurement.",
+  "sender_log_tail": "",
+  "receiver_log_tail": "Input #0, mpegts, from 'udp://@127.0.0.1:5010?fifo_size=100000&overrun_nonfatal=1':\n  Duration: N/A, start: 0.000000, bitrate: N/A\n  Program 1 \n    Metadata:\n      service_name    : Service01\n      service_provider: FFmpeg\n  Stream #0:0[0x100]: Video: h264 (Constrained Baseline) ([27][0][0][0] / 0x001B), yuv420p(progressive), 640x360 [SAR 1:1 DAR 16:9], 24 fps, 24 tbr, 90k tbn\n  Stream #0:1[0x101]: Audio: aac (LC) ([15][0][0][0] / 0x000F), 48000 Hz, mono, fltp, 99 kb/s\nStream mapping:\n  Stream #0:0 -> #0:0 (h264 (native) -> wrapped_avframe (native))\n  Stream #0:1 -> #0:1 (aac (native) -> pcm_s16le (native))\nPress [q] to stop, [?] for help\nOutput #0, null, to 'pipe:':\n  Metadata:\n    encoder         : Lavf61.7.103\n  Stream #0:0: Video: wrapped_avframe, yuv420p(progressive), 640x360 [SAR 1:1 DAR 16:9], q=2-31, 200 kb/s, 24 fps, 24 tbn\n      Metadata:\n        encoder         : Lavc61.19.101 wrapped_avframe\n  Stream #0:1: Audio: pcm_s16le, 48000 Hz, mono, s16, 768 kb/s\n      Metadata:\n        encoder         : Lavc61.19.101 pcm_s16le\n[out#0/null @ 0x560c05a49b80] video:51KiB audio:469KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown\nframe=  119 fps=0.0 q=-0.0 Lsize=N/A time=00:00:05.00 bitrate=N/A speed=  13x    \n"
+}
