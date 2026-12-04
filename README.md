@@ -85,6 +85,7 @@ A metodologia e as métricas por ensaio estão em [TESTES.md](TESTES.md) e [RESU
 
 - Artigo em [DOCX](entregaveis/artigo-aed.docx), [PDF](entregaveis/artigo-aed.pdf) e [Markdown](entregaveis/artigo-aed.md).
 - [Vídeo da demonstração](entregaveis/demonstracao-aed.mp4), 48 segundos.
+- [Roteiro da apresentação](roteiro_apresentacao.md), com falas e divisão por integrante.
 
 ## Fontes técnicas
 
