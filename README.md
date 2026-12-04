@@ -81,6 +81,11 @@ flowchart LR
 
 A metodologia e as métricas por ensaio estão em [TESTES.md](TESTES.md) e [RESULTADOS.md](RESULTADOS.md).
 
+## Entregáveis
+
+- Artigo em [DOCX](entregaveis/artigo-aed.docx), [PDF](entregaveis/artigo-aed.pdf) e [Markdown](entregaveis/artigo-aed.md).
+- [Vídeo da demonstração](entregaveis/demonstracao-aed.mp4), 48 segundos.
+
 ## Fontes técnicas
 
 - [FFmpeg: protocolos UDP](https://ffmpeg.org/ffmpeg-protocols.html)

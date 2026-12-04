@@ -1,4 +1,4 @@
-> Rascunho histórico. Os resultados consolidados estão em [RESULTADOS.md](RESULTADOS.md). O artigo e o PDF final integram a entrega local.
+> Rascunho histórico. Os resultados consolidados estão em [RESULTADOS.md](RESULTADOS.md). Consulte também o [artigo final](entregaveis/artigo-aed.md).
 
 # Projeto e implementação de um protótipo para transmissão ao vivo de áudio e vídeo em rede local
 

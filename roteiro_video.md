@@ -21,7 +21,7 @@ Se um requisito falhar, registrar o ocorrido com transparência. Não afirmar la
 
 ## Vídeo produzido
 
-A demonstração de 48 segundos integra a entrega local em `output/video/demonstracao-aed.mp4`.
+A [demonstração](entregaveis/demonstracao-aed.mp4) tem 48 segundos.
 
 | Intervalo | Conteúdo |
 |---|---|
