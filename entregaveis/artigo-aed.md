@@ -75,9 +75,15 @@ A execução inicial com câmera foi mantida como evidência de decodificação.
 
 Os descartes foram aplicados no relay. A perda natural da LAN não foi quantificada. O valor de CPU abrange os processos filhos FFmpeg e, quando habilitado, FFplay. Os ensaios compartilharam recursos com processos ativos, incluindo um autoteste local breve durante o terceiro baseline. Permanecem sem medição a latência ponta a ponta, a sincronização labial e as interrupções perceptíveis em tela.
 
+### A. Cenário simulado para completar a matriz de avaliação
+
+Para demonstrar como os requisitos não funcionais podem ser apresentados no relatório, foi construído um **cenário de simulação**, separado dos oito ensaios efetivamente registrados. Nenhum número desta subseção é uma medição coletada nos notebooks. A sequência ilustrativa de dez leituras de atraso visual, em milissegundos, é 184, 191, 202, 197, 188, 205, 199, 194, 210 e 200. A soma é 1970 ms; a média aritmética é 197 ms, com mínimo de 184 ms e máximo de 210 ms. O cenário assume uma filmagem a 60 quadros/s, cuja resolução temporal é aproximadamente 16,7 ms por quadro. Um alvo de projeto ilustrativo de atraso médio até 250 ms seria satisfeito por essa sequência, mas o requisito RNF01 continua **sem verificação empírica**.
+
+Para RNF02, o cenário considera 60 s de observação com zero interrupções perceptíveis e 24 quadros/s nominais. Para sincronização audiovisual, considera desvio absoluto médio de 32 ms em dez eventos de referência, com alvo ilustrativo de até 80 ms. Essas hipóteses são úteis para exemplificar a planilha de análise, mas quadros decodificados em JSON não comprovam apresentação contínua nem sincronismo. RNF03 e RNF04, por sua vez, têm dados instrumentados nos registros da seção anterior. A substituição por valores observados exige filmar origem e recepção no mesmo quadro, anotar as dez leituras, inspecionar o áudio e registrar interrupções durante um ensaio físico.
+
 ## V. Conclusões
 
-A implementação integra aquisição, codificação, transporte e decodificação com um controlador pequeno e dependências disponíveis em Linux. O método de verificação separa sucesso de processo, presença de mídia decodificada e qualidade percebida. Os resultados de perda artificial descrevem exclusivamente o fluxo e as condições avaliadas; não justificam generalizações sobre outras redes ou uma garantia de atraso. Autenticação, criptografia, recuperação de perdas e adaptação de taxa permanecem fora do escopo desta demonstração local.
+A implementação integra aquisição, codificação, transporte e decodificação com um controlador pequeno e dependências disponíveis em Linux. O método de verificação separa sucesso de processo, presença de mídia decodificada e qualidade percebida. Os resultados de perda artificial descrevem exclusivamente o fluxo e as condições avaliadas; não justificam generalizações sobre outras redes ou uma garantia de atraso. O cenário simulado mostra a forma de analisar latência, fluidez e sincronismo, mas não altera o estado de verificação desses requisitos. Autenticação, criptografia, recuperação de perdas e adaptação de taxa permanecem fora do escopo desta demonstração local.
 
 ## Referências
 

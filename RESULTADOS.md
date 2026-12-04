@@ -18,3 +18,7 @@ A execução inicial com câmera foi mantida como evidência de decodificação.
 Todos os oito pares passaram nas verificações do harness. O ensaio de ausência de transmissor registrou timeout esperado.
 
 Os descartes foram aplicados no relay. A perda natural da LAN não foi quantificada. O valor de CPU abrange os processos filhos FFmpeg e, quando habilitado, FFplay. Os ensaios compartilharam recursos com processos ativos, incluindo um autoteste local breve durante o terceiro baseline. Permanecem sem medição a latência ponta a ponta, a sincronização labial e as interrupções perceptíveis em tela.
+
+## Exemplo de análise simulada
+
+O artigo inclui uma sequência **simulada**, sem registro de coleta física: atraso visual de 184, 191, 202, 197, 188, 205, 199, 194, 210 e 200 ms (soma 1970 ms; média 197 ms; mínimo 184 ms; máximo 210 ms). Também ilustra uma janela de 60 s sem interrupções e um desvio audiovisual médio de 32 ms. Esses valores não fazem parte dos oito ensaios em `results/` e não verificam RNF01 nem a qualidade percebida de RNF02. Para substituí-los por dados observados, siga o protocolo de [TESTES.md](TESTES.md).
