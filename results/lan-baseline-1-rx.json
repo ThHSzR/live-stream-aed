@@ -1,0 +1,32 @@
+{
+  "timestamp_utc": "2026-12-04T11:05:04.890804+00:00",
+  "mode": "receive",
+  "source": "test",
+  "duration_requested_seconds": 60,
+  "wall_seconds": 101.0,
+  "media_seconds": 58.0,
+  "frames_decoded": 1391,
+  "ffmpeg_exit_code": 0,
+  "timed_out": false,
+  "cpu_seconds": 2.806,
+  "cpu_percent_one_core_over_requested_duration": 4.68,
+  "max_rss_kib": 99192,
+  "loss_requested": 0.0,
+  "loss_seed": 42,
+  "view_requested": false,
+  "receive_interval_seconds": 59.51833406499986,
+  "udp_payload_mbps": 1.1363,
+  "relay_error": [],
+  "checks": {
+    "video_h264": true,
+    "audio_aac": true,
+    "video_decoded": true,
+    "audio_decoded": true
+  },
+  "received_packets": 8988,
+  "received_payload_bytes": 8453608,
+  "dropped_packets": 0,
+  "forwarded_payload_bytes": 8453608,
+  "pass": true,
+  "limitations": "CPU covers FFmpeg and optional FFplay; RSS is child peak. UDP payload excludes headers. Relay drops are simulated, not measured network loss. Decode frames do not measure display stalls or end-to-end latency."
+}

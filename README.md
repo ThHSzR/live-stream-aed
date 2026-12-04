@@ -30,6 +30,11 @@ Para transmitir câmera e microfone no Linux:
 python stream.py send --host 192.168.1.20 --source linux --camera /dev/video0 --microphone default
 ```
 
+A captura Linux usa `640x480` por padrão; `--camera-size LARGURAxALTURA`
+permite selecionar outra resolução anunciada pela câmera. O vídeo é ajustado
+para `640x360` preservando a proporção, com barras quando necessário. Confira
+as resoluções com `ffmpeg -f v4l2 -list_formats all -i /dev/video0`.
+
 No Windows, identifique os nomes com `ffmpeg -list_devices true -f dshow -i dummy` e execute:
 
 ```powershell
@@ -46,6 +51,10 @@ python stream.py selftest --seconds 8
 
 O teste abre um receptor e transmissor em `127.0.0.1`, confirma a detecção dos dois codecs e a decodificação de vídeo e áudio e grava `results/loopback.json`. A saída prova somente a execução local: não mede atraso ponta a ponta, sincronização labial, perda de pacotes ou desempenho na LAN.
 
+Para preservar resultados anteriores, informe um caminho novo com `--output`.
+Os testes de regressão podem ser executados com `python3 -m unittest -v`.
+O procedimento de validação em duas máquinas está em [TESTES.md](TESTES.md).
+
 ## Desenho do sistema
 
 ```mermaid
@@ -61,16 +70,16 @@ flowchart LR
 
 | ID | Requisito | Método | Estado inicial |
 | --- | --- | --- | --- |
-| RF01 | Enviar vídeo e áudio simultaneamente | Autoteste e inspeção no receptor | Decodificação local verificada |
-| RF02 | Aceitar câmera e microfone | Execução com equipamentos físicos | Pendente |
-| RF03 | Exibir o fluxo em outro computador da LAN | Teste em dois computadores | Pendente |
+| RF01 | Enviar vídeo e áudio simultaneamente | Autoteste e ensaios LAN | Decodificação H.264/AAC confirmada |
+| RF02 | Aceitar câmera e microfone | Repetição física e inspeção do arquivo recebido | Câmera e entrada de áudio testadas |
+| RF03 | Exibir o fluxo em outro computador da LAN | Recepção em outro notebook com FFplay | Fluxo LAN validado por decodificação |
 | RF04 | Oferecer fontes sintéticas reproduzíveis | `selftest` em loopback | Verificado localmente |
-| RNF01 | Medir atraso ponta a ponta | Filmagem simultânea de relógio e tela; diferença de quadros | Pendente |
-| RNF02 | Medir fluidez de vídeo e interrupções | Gravação de 60 s; contar quadros e travamentos | Pendente |
-| RNF03 | Verificar integridade sob perda controlada | Em Linux, aplicar perfil `tc netem` documentado, comparar | Pendente |
-| RNF04 | Documentar consumo de CPU e taxa de rede | Monitor do SO durante 60 s | Pendente |
+| RNF01 | Medir atraso ponta a ponta | Filmagem simultânea de cronômetro e tela | Medição pendente |
+| RNF02 | Medir fluidez de vídeo e interrupções | Quadros decodificados e observação da tela | Quadros registrados; fluidez perceptiva pendente |
+| RNF03 | Verificar integridade sob perda controlada | Descarte no relay com semente 42 | 96 e 413 descartes em 8988 datagramas |
+| RNF04 | Documentar consumo de CPU e taxa de rede | Métricas do harness por ensaio | CPU dos filhos e payload UDP registrados |
 
-**Critério de aceitação proposto (a confirmar com o grupo):** vídeo e voz perceptíveis em ambos os computadores por 60 s, sem encerramento inesperado; registrar a média, mínimo e máximo do atraso medido, sem presumir um limite que a disciplina não especificou.
+A metodologia e as métricas por ensaio estão em [TESTES.md](TESTES.md) e [RESULTADOS.md](RESULTADOS.md).
 
 ## Fontes técnicas
 

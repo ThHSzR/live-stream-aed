@@ -18,3 +18,17 @@ Se um requisito falhar, registrar o ocorrido com transparência. Não afirmar la
 2. Por que o teste em loopback não comprova o desempenho na LAN?
 3. Como foi obtida a medida de atraso e qual sua incerteza?
 4. O que acontece se datagramas UDP forem perdidos e qual a limitação de segurança do protótipo?
+
+## Vídeo produzido
+
+A demonstração de 48 segundos integra a entrega local em `output/video/demonstracao-aed.mp4`.
+
+| Intervalo | Conteúdo |
+|---|---|
+| 00–07 s | Título e autoria |
+| 07–15 s | Arquitetura da transmissão |
+| 15–23 s | Replay do fluxo sintético recebido na LAN |
+| 23–38 s | Replay do ensaio físico corrigido, com câmera e microfone |
+| 38–48 s | Resultados e limites de medição |
+
+Os trechos são gravações do fluxo recebido. A demonstração deixa a medição de latência e a avaliação da sincronização labial em aberto.
