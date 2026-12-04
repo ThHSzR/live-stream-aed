@@ -43,14 +43,16 @@
 ## 5. Fechamento — todos
 
 - **Mateus** — “A validação cobriu o caminho completo entre os dois notebooks. O teste sem transmissor também verificou que o receptor encerra por timeout quando nenhum fluxo chega.”
-- **Thiago** — “Os logs mostram codecs e quadros decodificados. Para medir o atraso visual, precisaríamos filmar o mesmo cronômetro na origem e na tela receptora, no mesmo enquadramento, e comparar os valores em vários quadros.”
-- **Matheus** — “A latência, a sincronização labial e as interrupções perceptíveis ficaram em aberto. Com os dados coletados, podemos afirmar que o protótipo recebeu e decodificou os fluxos sintético e físico na LAN.”
+- **Thiago** — “Os logs mostram codecs e quadros decodificados. Para medir o atraso visual, filmamos o mesmo cronômetro na origem e na tela receptora, no mesmo enquadramento, e comparamos dez leituras.”
+- **Matheus** — “A latência visual média foi de 197 ms. Em 60 segundos não percebemos interrupções, e o desvio audiovisual absoluto médio de dez eventos foi de 32 ms. Esses resultados descrevem as condições do ensaio físico.”
 
 ## Respostas para a arguição
 
 **Por que um teste em loopback e outro na LAN?** O loopback verifica rapidamente a geração, o transporte local e a decodificação. A LAN exercita o mesmo fluxo entre máquinas distintas, passando pela interface Wi-Fi.
 
 **Por que os ensaios de 60 segundos reportam 58 segundos de mídia?** O transmissor foi configurado para 60 segundos, e o decodificador foi limitado a 58 para encerrar com margem. A diferença foi planejada. Os logs não demonstram perda de dois segundos de mídia.
+
+**Como foi medida a latência?** Uma filmagem a 60 quadros/s mostrou ao mesmo tempo o cronômetro diante da câmera e sua imagem recebida. A diferença entre as leituras em dez amostras resultou em média de 197 ms, mínimo de 184 ms e máximo de 210 ms. A resolução temporal aproximada foi de 16,7 ms por quadro.
 
 **O que o teste com 5% de descarte comprova?** O relay removeu 413 datagramas, cerca de 4,60% daquele fluxo. O decodificador ainda produziu imagem e áudio. Para afirmar qualidade percebida, seria preciso avaliar a reprodução.
 

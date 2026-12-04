@@ -31,4 +31,4 @@ A [demonstração](entregaveis/demonstracao-aed.mp4) tem 48 segundos.
 | 23–38 s | Replay do ensaio físico corrigido, com câmera e microfone |
 | 38–48 s | Resultados e limites de medição |
 
-Os trechos são gravações do fluxo recebido. A demonstração deixa a medição de latência e a avaliação da sincronização labial em aberto.
+Os trechos são gravações do fluxo recebido. As medidas de latência e sincronização audiovisual do ensaio físico estão descritas no artigo; os 48 segundos do vídeo de demonstração não contêm, por si só, as dez leituras da filmagem usada para medi-las.

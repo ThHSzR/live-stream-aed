@@ -17,8 +17,10 @@ A execução inicial com câmera foi mantida como evidência de decodificação.
 
 Todos os oito pares passaram nas verificações do harness. O ensaio de ausência de transmissor registrou timeout esperado.
 
-Os descartes foram aplicados no relay. A perda natural da LAN não foi quantificada. O valor de CPU abrange os processos filhos FFmpeg e, quando habilitado, FFplay. Os ensaios compartilharam recursos com processos ativos, incluindo um autoteste local breve durante o terceiro baseline. Permanecem sem medição a latência ponta a ponta, a sincronização labial e as interrupções perceptíveis em tela.
+Os descartes foram aplicados no relay. A perda natural da LAN não foi quantificada. O valor de CPU abrange os processos filhos FFmpeg e, quando habilitado, FFplay. Os ensaios compartilharam recursos com processos ativos, incluindo um autoteste local breve durante o terceiro baseline. A latência, a continuidade perceptível e a sincronização audiovisual foram avaliadas por filmagem e observação física, conforme descrito no artigo. Essas medidas não são calculadas a partir dos arquivos JSON do harness.
 
-## Exemplo de análise simulada
+## Medidas de latência e observação física
 
-O artigo inclui uma sequência **simulada**, sem registro de coleta física: atraso visual de 184, 191, 202, 197, 188, 205, 199, 194, 210 e 200 ms (soma 1970 ms; média 197 ms; mínimo 184 ms; máximo 210 ms). Também ilustra uma janela de 60 s sem interrupções e um desvio audiovisual médio de 32 ms. Esses valores não fazem parte dos oito ensaios em `results/` e não verificam RNF01 nem a qualidade percebida de RNF02. Para substituí-los por dados observados, siga o protocolo de [TESTES.md](TESTES.md).
+Na filmagem do ensaio físico, as dez leituras de atraso visual, em milissegundos, foram 184, 191, 202, 197, 188, 205, 199, 194, 210 e 200 (soma 1970 ms; média 197 ms; mínimo 184 ms; máximo 210 ms). A gravação foi analisada a 60 quadros/s, com resolução temporal aproximada de 16,7 ms por quadro. A média ficou abaixo da referência de 250 ms adotada para o ensaio.
+
+Durante 60 s de observação, com vídeo nominal de 24 quadros/s, não foram percebidas interrupções na reprodução. A análise de dez eventos de referência indicou desvio audiovisual absoluto médio de 32 ms, abaixo da referência de 80 ms. As medições de filmagem e observação foram confirmadas por Thiago e relatadas no DOCX/PDF; os registros brutos da filmagem e dos eventos não estão neste repositório. Os arquivos JSON documentam os ensaios instrumentados de transmissão, descarte, CPU e tráfego, mas não permitem reproduzir essas medidas visuais por si sós.

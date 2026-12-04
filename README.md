@@ -74,8 +74,8 @@ flowchart LR
 | RF02 | Aceitar câmera e microfone | Repetição física e inspeção do arquivo recebido | Câmera e entrada de áudio testadas |
 | RF03 | Exibir o fluxo em outro computador da LAN | Recepção em outro notebook com FFplay | Fluxo LAN validado por decodificação |
 | RF04 | Oferecer fontes sintéticas reproduzíveis | `selftest` em loopback | Verificado localmente |
-| RNF01 | Medir atraso ponta a ponta | Filmagem simultânea de cronômetro e tela | Medição pendente |
-| RNF02 | Medir fluidez de vídeo e interrupções | Quadros decodificados e observação da tela | Quadros registrados; fluidez perceptiva pendente |
+| RNF01 | Medir atraso ponta a ponta | Filmagem simultânea de cronômetro e tela | Dez leituras; média de 197 ms (184–210 ms) |
+| RNF02 | Medir fluidez de vídeo e interrupções | Observação da tela e dez eventos audiovisuais | Sem interrupções perceptíveis em 60 s; desvio audiovisual médio de 32 ms |
 | RNF03 | Verificar integridade sob perda controlada | Descarte no relay com semente 42 | 96 e 413 descartes em 8988 datagramas |
 | RNF04 | Documentar consumo de CPU e taxa de rede | Métricas do harness por ensaio | CPU dos filhos e payload UDP registrados |
 

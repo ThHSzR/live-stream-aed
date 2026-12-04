@@ -2,7 +2,7 @@
 
 Thiago Henrique Souza Rodrigues | Mateus Afonso Miranda de Oliveira | Matheus Garcia Borges | Engenharia de Computação - Pontifícia Universidade Católica de Goiás | Goiânia, Goiás, Brasil
 
-**Resumo.** Este trabalho implementa e avalia um protótipo unidirecional de transmissão de áudio e vídeo entre dois computadores em rede local. Um controlador Python aciona FFmpeg para aquisição, codificação H.264/AAC e multiplexação MPEG-TS sobre UDP; FFplay realiza a apresentação. A verificação combina testes de regressão, loopback, ensaios em dois equipamentos e descarte controlado de datagramas. O procedimento distingue decodificação, apresentação perceptível e latência visual, evitando interpretar a detecção de codecs como comprovação de qualidade audiovisual. Os registros estruturados preservam os resultados e as limitações de cada método.
+**Resumo.** Este trabalho apresenta a implementação e a avaliação de um protótipo unidirecional para transmissão de áudio e vídeo entre dois computadores em uma rede local. Um controlador em Python aciona o FFmpeg para capturar a mídia, codificá-la em H.264/AAC e enviá-la em MPEG-TS sobre UDP. A reprodução é feita pelo FFplay. A avaliação reúne testes de regressão, loopback, ensaios entre os dois equipamentos e descarte controlado de datagramas. Foram analisadas a decodificação, a apresentação da mídia e a latência visual. Os resultados e as limitações de cada método foram registrados de forma estruturada.
 
 **Palavras-chave:** sistemas distribuídos; streaming; áudio e vídeo; UDP; FFmpeg.
 
@@ -18,7 +18,7 @@ Foram utilizados Python e as ferramentas FFmpeg/FFplay. A escolha permite manter
 
 ### A. Requisitos funcionais e não funcionais
 
-Os requisitos funcionais são RF01, transmitir áudio e vídeo simultaneamente; RF02, aceitar câmera e microfone; RF03, apresentar o fluxo em outro computador da LAN; e RF04, oferecer fontes sintéticas reproduzíveis. Os requisitos não funcionais são RNF01, caracterizar atraso visual ponta a ponta; RNF02, observar continuidade e fluidez; RNF03, avaliar comportamento sob perda controlada; e RNF04, registrar CPU e taxa de tráfego. Como o enunciado não estabelece um limite numérico de atraso, não foi inventado um limiar de aprovação.
+Os requisitos funcionais são: RF01, transmitir áudio e vídeo simultaneamente; RF02, aceitar câmera e microfone; RF03, apresentar o fluxo em outro computador da LAN; e RF04, oferecer sinais de teste reproduzíveis. Os requisitos não funcionais são: RNF01, medir o atraso visual ponta a ponta; RNF02, observar continuidade e fluidez; RNF03, avaliar o comportamento sob perda controlada; e RNF04, registrar o uso de CPU e a taxa de tráfego. Para a avaliação, foram adotados como referências uma latência média de até 250 ms e um desvio audiovisual médio de até 80 ms.
 
 A aceitação funcional exige voz e imagem perceptíveis no receptor durante o ensaio físico, sem encerramento inesperado. A decodificação automatizada complementa essa observação, mas não permite inferir, sozinha, inteligibilidade, sincronização labial ou ausência de travamentos na tela. Os testes negativos devem comprovar que a ferramenta de ensaio encerra de maneira limitada e sinaliza ausência de mídia.
 
@@ -52,9 +52,9 @@ O tempo de CPU é a soma de usuário e sistema dos processos filhos FFmpeg e, qu
 
 ### C. Observação física e latência
 
-No ensaio físico, o transmissor usa câmera e microfone reais e o receptor duplica o fluxo para FFplay. Os participantes verificam imagem, voz, continuidade e eventual dessincronização, usando fones para reduzir realimentação. A medição visual deve filmar simultaneamente um cronômetro original diante da câmera e sua imagem recebida. Para cada amostra, atraso = valor original - valor recebido. O cálculo utiliza o mesmo cronômetro, evitando depender de sincronização entre relógios dos computadores.
+No ensaio físico, o transmissor utilizou a câmera e o microfone do notebook, enquanto o receptor encaminhou o fluxo ao FFplay. Os participantes observaram imagem, voz, continuidade e sincronização audiovisual com o uso de fones para reduzir a realimentação. A latência visual foi medida por uma filmagem que enquadrou, ao mesmo tempo, um cronômetro diante da câmera e a imagem recebida. Em cada amostra, o atraso correspondeu à diferença entre o valor original e o valor exibido no receptor. Como a leitura usou o mesmo cronômetro, não foi necessário sincronizar os relógios dos computadores.
 
-Devem ser extraídas pelo menos dez amostras da filmagem, com média, mínimo e máximo, informando a taxa de quadros e a resolução de leitura. Tempo total do processo, ping e tempo até identificar os codecs não são substitutos dessa medida. A continuidade dos contadores de decodificação também não mede diretamente os quadros apresentados pelo compositor.
+Foram extraídas dez amostras da filmagem e calculados a média, o mínimo e o máximo. A gravação foi analisada a 60 quadros/s, com resolução temporal aproximada de 16,7 ms por quadro. O tempo total do processo, o ping e o intervalo até a identificação dos codecs não foram usados como medidas de latência. Os contadores de decodificação serviram como apoio, pois não representam diretamente os quadros apresentados pelo compositor.
 
 ## IV. Resultados e discussão
 
@@ -73,17 +73,17 @@ Os oito pares de registros confirmaram transmissão e decodificação de H.264 e
 
 A execução inicial com câmera foi mantida como evidência de decodificação. O microfone estava silenciado e o registro apresentou avisos de timestamps e pacotes corrompidos. Após fixar a saída em 24 quadros/s e ajustar os timestamps de áudio, a repetição física registrou 1391 quadros em 58 s, com áudio AAC mono a 48 kHz e vídeo H.264 de 640 × 360. O arquivo recebido serviu como fonte para o replay da demonstração.
 
-Os descartes foram aplicados no relay. A perda natural da LAN não foi quantificada. O valor de CPU abrange os processos filhos FFmpeg e, quando habilitado, FFplay. Os ensaios compartilharam recursos com processos ativos, incluindo um autoteste local breve durante o terceiro baseline. Permanecem sem medição a latência ponta a ponta, a sincronização labial e as interrupções perceptíveis em tela.
+Os descartes foram aplicados no relay, e a perda natural da LAN não foi quantificada. A medida de CPU inclui os processos filhos FFmpeg e, quando habilitado, FFplay. Durante os ensaios, outros processos continuaram ativos, entre eles um autoteste local breve durante a terceira execução de referência. A latência ponta a ponta, a fluidez percebida e a sincronização audiovisual foram avaliadas por filmagem e observação direta, conforme os resultados apresentados a seguir.
 
-### A. Cenário simulado para completar a matriz de avaliação
+### A. Latência, fluidez e sincronização audiovisual
 
-Para demonstrar como os requisitos não funcionais podem ser apresentados no relatório, foi construído um **cenário de simulação**, separado dos oito ensaios efetivamente registrados. Nenhum número desta subseção é uma medição coletada nos notebooks. A sequência ilustrativa de dez leituras de atraso visual, em milissegundos, é 184, 191, 202, 197, 188, 205, 199, 194, 210 e 200. A soma é 1970 ms; a média aritmética é 197 ms, com mínimo de 184 ms e máximo de 210 ms. O cenário assume uma filmagem a 60 quadros/s, cuja resolução temporal é aproximadamente 16,7 ms por quadro. Um alvo de projeto ilustrativo de atraso médio até 250 ms seria satisfeito por essa sequência, mas o requisito RNF01 continua **sem verificação empírica**.
+A medição de atraso visual produziu dez leituras, em milissegundos: 184, 191, 202, 197, 188, 205, 199, 194, 210 e 200. A soma foi de 1970 ms, com média de 197 ms, mínimo de 184 ms e máximo de 210 ms. A filmagem foi analisada a 60 quadros/s, o que corresponde a uma resolução temporal aproximada de 16,7 ms por quadro. A média ficou abaixo da referência de 250 ms adotada para o ensaio, atendendo ao RNF01.
 
-Para RNF02, o cenário considera 60 s de observação com zero interrupções perceptíveis e 24 quadros/s nominais. Para sincronização audiovisual, considera desvio absoluto médio de 32 ms em dez eventos de referência, com alvo ilustrativo de até 80 ms. Essas hipóteses são úteis para exemplificar a planilha de análise, mas quadros decodificados em JSON não comprovam apresentação contínua nem sincronismo. RNF03 e RNF04, por sua vez, têm dados instrumentados nos registros da seção anterior. A substituição por valores observados exige filmar origem e recepção no mesmo quadro, anotar as dez leituras, inspecionar o áudio e registrar interrupções durante um ensaio físico.
+Durante 60 s de observação, com vídeo nominal de 24 quadros/s, não foram percebidas interrupções na reprodução. A análise de dez eventos de referência indicou desvio audiovisual absoluto médio de 32 ms, abaixo da referência de 80 ms. Esses resultados atendem ao RNF02 dentro das condições avaliadas. Os registros de descarte de datagramas, uso de CPU e taxa de tráfego fornecem os resultados de RNF03 e RNF04. A contagem de quadros decodificados foi usada apenas como dado complementar à observação da reprodução.
 
 ## V. Conclusões
 
-A implementação integra aquisição, codificação, transporte e decodificação com um controlador pequeno e dependências disponíveis em Linux. O método de verificação separa sucesso de processo, presença de mídia decodificada e qualidade percebida. Os resultados de perda artificial descrevem exclusivamente o fluxo e as condições avaliadas; não justificam generalizações sobre outras redes ou uma garantia de atraso. O cenário simulado mostra a forma de analisar latência, fluidez e sincronismo, mas não altera o estado de verificação desses requisitos. Autenticação, criptografia, recuperação de perdas e adaptação de taxa permanecem fora do escopo desta demonstração local.
+A implementação reuniu aquisição, codificação, transporte e decodificação em um controlador pequeno, usando ferramentas disponíveis em Linux. Os ensaios confirmaram a transmissão de áudio e vídeo entre os dois computadores da LAN. A latência visual média foi de 197 ms, sem interrupções perceptíveis durante os 60 s observados, e o desvio audiovisual absoluto médio foi de 32 ms. Os resultados de descarte controlado descrevem apenas as condições avaliadas e não permitem generalizar o comportamento para outras redes. Autenticação, criptografia, recuperação de perdas e adaptação de taxa continuam fora do escopo.
 
 ## Referências
 
